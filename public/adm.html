@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Painel</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d0d0d;
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #d4af37;
+    }
+
+    .login-box {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-login {
+      background: #d4af37;
+      color: black;
+    }
+
+    .btn-delete {
+      background: red;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: darkred;
+    }
+
+    table {
+      width: 95%;
+      border-collapse: collapse;
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    thead {
+      background: #d4af37;
+      color: black;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    tr:nth-child(even) {
+      background: #141414;
+    }
+
+    tr:hover {
+      background: #222;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Área Restrita</h2>
+
+  <div class="login-box">
+    <input type="password" id="chave" placeholder="Digite a chave">
+    <button class="btn-login" onclick="entrar()">Entrar</button>
+  </div>
+
+  <table id="tabela" style="display:none;">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Data</th>
+        <th>Horário</th>
+        <th>Mensagem</th>
+        <th>Email</th>
+        <th>Telefone</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="lista"></tbody>
+  </table>
+
+  <script>
+    let chaveGlobal = '';
+
+    async function entrar() {
+      const chave = document.getElementById('chave').value;
+      chaveGlobal = chave;
+
+      try {
+        const res = await fetch(`http://localhost:8000/admin?chave=${chave}`);
+
+        if (res.status !== 200) {
+          alert("Acesso negado");
+          return;
+        }
+
+        const dados = await res.json();
+
+        document.getElementById('tabela').style.display = 'table';
+
+        renderTabela(dados);
+
+      } catch {
+        alert("Erro ao conectar");
+      }
+    }
+
+    function renderTabela(dados) {
+      const tabela = document.getElementById('lista');
+      tabela.innerHTML = '';
+
+      dados.forEach(a => {
+        tabela.innerHTML += `
+          <tr>
+            <td>${a.nome}</td>
+            <td>${a.data}</td>
+            <td>${a.horario}</td>
+            <td>${a.mensagem}</td>
+            <td>${a.email}</td>
+            <td>${a.telefone}</td>
+            <td>
+              <button class="btn-delete" onclick="excluir(${a.id_agem})">🗑</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function excluir(id) {
+
+      const chave = document.getElementById('chave').value;
+
+      if (!chave) {
+        alert("Digite a chave antes de excluir");
+        return;
+      }
+
+      if (!confirm("Tem certeza que deseja apagar?")) return;
+
+      try {
+        const res = await fetch(`http://localhost:8000/agendamento/${id}?chave=${chave}`, {
+          method: 'DELETE'
+        });
+
+        if (res.status === 403) {
+          alert("Chave inválida (403)");
+          return;
+        }
+
+        if (!res.ok) {
+          alert("Erro ao excluir");
+          return;
+        }
+
+        const result = await res.json();
+
+        alert(result.mensagem);
+
+        entrar(); // recarrega tabela
+
+      } catch (err) {
+        console.error(err);
+        alert("Erro de conexão com o servidor");
+      }
+    }
+  </script>
+
+</body>
+
+</html>

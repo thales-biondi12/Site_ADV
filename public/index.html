@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Luiz José Biondi Júnior — Advogado</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Biondi Júnior</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Início</a></li>
+      <li><a href="#atuacao">Atuação</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Advocacia especializada · OAB/SP</p>
+
+      <h1 class="hero-title">
+        Dr. Luiz José<br><em>Biondi Júnior</em>
+      </h1>
+
+      <p class="hero-subtitle">
+        Especialista em Direito do Consumidor, atuando na defesa contra abusos de bancos, empresas e serviços.
+        Atendimento estratégico, transparente e focado em resultados.
+      </p>
+
+      <a href="#contato" class="hero-cta">
+        Falar com um advogado agora
+      </a>
+    </div>
+  </section>
+
+  <!-- ATUAÇÃO -->
+  <section id="atuacao">
+    <h2>Áreas de Atuação</h2>
+
+    <div class="atuacao-grid">
+      <div class="card">
+        <h3>Bancos e Financeiras</h3>
+        <p>Juros abusivos, cobranças indevidas e fraudes.</p>
+      </div>
+
+      <div class="card">
+        <h3>Produtos com Defeito</h3>
+        <p>Garantia, troca e indenização.</p>
+      </div>
+
+      <div class="card">
+        <h3>Serviços</h3>
+        <p>Problemas com planos, internet e telefonia.</p>
+      </div>
+
+      <div class="card">
+        <h3>Viagens</h3>
+        <p>Cancelamentos, bagagem e overbooking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <h2>Sobre</h2>
+
+    <p>
+      Com sólida formação jurídica, o Dr. Biondi Júnior atua com foco total na defesa do consumidor,
+      oferecendo atendimento humanizado e estratégias eficientes para cada caso.
+    </p>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="diferenciais">
+    <h2>Por que escolher nosso escritório?</h2>
+
+    <div class="dif-grid">
+      <div class="card">
+        <h3>Atendimento Personalizado</h3>
+        <p>Cada cliente recebe uma estratégia única.</p>
+      </div>
+
+      <div class="card">
+        <h3>Agilidade</h3>
+        <p>Resolução rápida e eficiente.</p>
+      </div>
+
+      <div class="card">
+        <h3>Transparência</h3>
+        <p>Você acompanha tudo com clareza.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="depoimentos">
+    <h2>Depoimentos</h2>
+
+    <div class="dep">
+      <p>"Excelente atendimento, resolveu meu problema rapidamente."</p>
+    </div>
+
+    <div class="dep">
+      <p>"Muito profissional e atencioso."</p>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <h2>Precisa de ajuda jurídica?</h2>
+    <p>Entre em contato agora e receba orientação especializada.</p>
+    <a href="#contato" class="hero-cta">Falar com advogado</a>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <h2>Contato</h2>
+
+    <form id="form-agendamento" class="form-agendamento">
+
+      <div class="form-title">
+        <h3>Agende sua consulta</h3>
+        <p>Preencha os dados e entraremos em contato</p>
+      </div>
+
+      <div class="form-grid">
+        <input type="text" name="nome" placeholder="Seu nome" required>
+        <input type="email" name="email" placeholder="Seu e-mail">
+      </div>
+
+      <div class="form-grid">
+        <input type="text" name="telefone" placeholder="Telefone">
+        <input type="date" name="data" required>
+      </div>
+
+      <select name="horario" required>
+        <option value="">Selecione um horário</option>
+        <option>09:00</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>14:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+      </select>
+
+      <textarea name="mensagem" placeholder="Descreva seu caso (opcional)"></textarea>
+
+      <button type="submit" class="btn-agendar">
+        Agendar Consulta
+      </button>
+
+      <p id="form-msg"></p>
+
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Dr. Luiz José Biondi Júnior</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
